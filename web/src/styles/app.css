@@ -1,0 +1,409 @@
+/* App layout: page chrome, tabs, filter chips, the card stack, buttons and the Saved view.
+   The notebook-paper look itself (ruled lines, handwriting, badges) is in notebook.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #ecebe6;
+  color: #1f1f1f;
+  font-family: var(--sans);
+  -webkit-tap-highlight-color: transparent;
+  /* Swiped and turning cards fly past the window edge; clip them at the viewport, not the deck,
+     so the page never scrolls sideways and the page turn stays visible. */
+  overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 16px 12px 40px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  margin: 0;
+  font: 700 32px/1.1 var(--hand);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #dcdad3;
+  border-radius: 999px;
+}
+
+.tab {
+  white-space: nowrap;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #444;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.tab .count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #2e7d4f;
+  color: #fff;
+  font-size: 12px;
+}
+
+.status-line {
+  margin: 8px 2px 12px;
+  color: #6a6a6a;
+  font-size: 13px;
+}
+
+/* Deck */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.chip {
+  padding: 4px 12px;
+  border: 1px solid #c9c7c0;
+  border-radius: 999px;
+  background: #f7f6f2;
+  color: #444;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip.active {
+  border-color: #1d3f91;
+  background: #1d3f91;
+  color: #fff;
+}
+
+.chip:focus-visible {
+  outline: 3px solid #1d3f91;
+  outline-offset: 2px;
+}
+
+.deck-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.back-link {
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: #333;
+  font: 700 22px/1 var(--hand);
+  cursor: pointer;
+}
+
+.back-link:disabled {
+  color: #aaa;
+  cursor: default;
+}
+
+.hint {
+  color: #7a7a7a;
+  font: 500 18px/1 var(--hand);
+}
+
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-mouse {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
+.stack {
+  display: grid;
+  /* minmax(0, ...) stops a long unwrapped meta line from widening the card past the window. */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The leaving card and the arriving card share one grid cell, so they overlap during the animation.
+   There is deliberately no `perspective` here and no `will-change: transform` on .card: either one
+   puts a resting card on its own 3D layer, which blurred or tore the 1px ruled lines at 125% and
+   150% display scaling. JobCard adds the 3D perspective to the card only while it turns. */
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.card {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.tint-skip {
+  background: #8d97a8;
+}
+
+.tint-save {
+  background: #4caf6e;
+}
+
+.stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 0 10px;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  font: 700 24px/34px var(--hand);
+  text-transform: uppercase;
+  transform: rotate(8deg);
+  opacity: 0.75;
+}
+
+.stamp-saved,
+.stamp-applied {
+  color: #2e7d4f;
+}
+
+.stamp-skipped {
+  color: #7b8597;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.round:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.round:active {
+  transform: scale(0.94);
+}
+
+.round:focus-visible,
+.tab:focus-visible,
+.back-link:focus-visible,
+.ink-button:focus-visible,
+.text-button:focus-visible {
+  outline: 3px solid #1d3f91;
+  outline-offset: 2px;
+}
+
+.round svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.round.skip svg {
+  stroke: #7b8597;
+}
+
+.round.save svg {
+  stroke: #2e7d4f;
+}
+
+.keys {
+  margin: 16px 0 0;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid #c9c7c0;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #fafafa;
+  font: 11px var(--sans);
+}
+
+/* Notices and buttons on paper */
+.notice p + .notice-actions {
+  margin-top: var(--rule);
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.ink-button,
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-blue);
+  font: 700 22px/var(--rule) var(--hand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-button.muted {
+  color: var(--ink-soft);
+}
+
+/* Saved view */
+.saved-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.saved-header .ink-button {
+  margin-top: var(--rule);
+}
+
+.saved-list {
+  list-style: none;
+  margin-top: var(--rule) !important;
+}
+
+.saved-item + .saved-item {
+  margin-top: var(--rule);
+}
+
+.saved-company {
+  font: 700 30px/var(--rule) var(--hand);
+}
+
+.saved-title {
+  font-weight: 700;
+}
+
+.saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+}
+
+.closed-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.closed-note-closed {
+  color: #a23b2a;
+}
+
+.closed-note-stale {
+  color: #8a6a12;
+}
+
+.saved-item.applied .saved-company {
+  text-decoration: line-through;
+  text-decoration-color: rgba(46, 125, 79, 0.6);
+}
+
+.app-footer {
+  margin-top: 28px;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}
+
+.app-footer a {
+  color: inherit;
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 26px;
+    white-space: nowrap;
+  }
+
+  .tab {
+    padding: 6px 10px;
+  }
+
+  .controls {
+    gap: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round {
+    transition: none;
+  }
+}

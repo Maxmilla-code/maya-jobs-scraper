@@ -1,0 +1,240 @@
+/* Ruled notebook paper.
+   One value, --rule, sets both the line spacing and every line-height, and every padding and
+   margin is a multiple of it, so each line of text sits on a ruled line, including the expanded
+   description. If you change --rule, nothing else needs to change.
+   Cards, the Saved sheet and the Kenyan employers page all use the `.paper` class. */
+:root {
+  --rule: 28px;
+  --rule-color: #6b6b6b;
+  --top-rule-color: #3a3a3a;
+  /* Moves the rules up so they sit just under the text baseline instead of at the bottom of each line box. */
+  --rule-offset: -6px;
+  --paper: #ffffff;
+  --ink: #1f1f1f;
+  --ink-soft: #5a5a5a;
+  --ink-blue: #1d3f91;
+  --hand: 'Caveat', 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.paper {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--rule) calc(var(--rule) * 1.25) calc(var(--rule) / 2);
+  color: var(--ink);
+  font: 17px/var(--rule) var(--serif);
+  /* One rule per --rule-tall tile, not a repeating gradient: Chrome draws repeating 1px stops
+     unevenly at 125% and 150% display scaling, so lines blur, thicken or vanish. */
+  background:
+    linear-gradient(to bottom, transparent calc(100% - 1px), var(--rule-color) calc(100% - 1px))
+      0 var(--rule-offset) / 100% var(--rule) repeat,
+    var(--paper);
+  border-top: 3px solid var(--top-rule-color);
+  border-radius: 2px 2px 4px 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.paper p,
+.paper h2,
+.paper h3,
+.paper ol,
+.paper li {
+  margin: 0;
+  padding: 0;
+  line-height: var(--rule);
+}
+
+/* 1. Company: large handwriting, two ruled lines tall. */
+.paper .company {
+  position: relative;
+  top: 6px;
+  margin-bottom: 0;
+  font-family: var(--hand);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: calc(var(--rule) * 2);
+  letter-spacing: 0.2px;
+  overflow-wrap: anywhere;
+}
+
+/* 2. Job title: smaller bold line directly below. */
+.paper .title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.paper .meta {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fit badges and reasons: one ruled line each. Badges are shorter than --rule and centred in the line box. */
+.paper .badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--rule);
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--sans);
+}
+
+.paper .badge {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.paper .badge-yes {
+  color: #2e7d4f;
+}
+
+.paper .badge-likely {
+  color: var(--ink-blue);
+}
+
+.paper .badge-unknown {
+  color: var(--ink-soft);
+}
+
+.paper .fit-score {
+  margin-left: auto;
+  font: 600 20px/var(--rule) var(--hand);
+  color: var(--ink-soft);
+}
+
+.paper .reasons {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Kenyan employers page */
+.paper .employer-group {
+  margin-top: var(--rule);
+}
+
+.paper .employer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paper .employer-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.paper .employer-link {
+  color: var(--ink-blue);
+  font: 700 24px/var(--rule) var(--hand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.paper .employer-note {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* 3. Description: one text line per ruled line. Collapsed view is clamped to 8 lines. */
+.paper .description {
+  margin-top: var(--rule);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.paper .description:not(.expanded) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+  overflow: hidden;
+}
+
+.paper .description.expanded {
+  white-space: pre-line;
+}
+
+.paper .more {
+  display: block;
+  height: var(--rule);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 22px/var(--rule) var(--hand);
+  cursor: pointer;
+}
+
+/* 4. "Apply here", underlined with a hand-drawn squiggle. */
+.paper .apply-row {
+  margin-top: var(--rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.paper .apply {
+  position: relative;
+  color: var(--ink-blue);
+  font: 700 28px/var(--rule) var(--hand);
+  text-decoration: none;
+  padding: 0 2px 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.5C14 2 22 7 36 4.2S60 2.4 74 5s30-2.8 45-1.2' fill='none' stroke='%231d3f91' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")
+    left bottom / 100% 7px no-repeat;
+}
+
+.paper .apply:hover,
+.paper .apply:focus-visible {
+  color: #0f2a6b;
+  outline: none;
+  background-size: 100% 9px;
+}
+
+.paper .credit {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.paper .credit a {
+  color: inherit;
+}
+
+/* 5. Page number at the very bottom. */
+.paper .page-number {
+  margin-top: var(--rule);
+  text-align: center;
+  font: 500 22px/var(--rule) var(--hand);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .paper {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .paper .company {
+    font-size: 38px;
+  }
+}
