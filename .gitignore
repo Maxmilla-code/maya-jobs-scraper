@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# Web (public/*.json are copies made by web/scripts/copy-data.mjs from data/)
+web/node_modules/
+web/dist/
+web/public/jobs.json
+web/public/kenya_careers.json
+
+# Scratch files (screenshots and one-off scripts)
+.tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
