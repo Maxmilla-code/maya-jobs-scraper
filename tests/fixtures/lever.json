@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1e519fbd-ce6a-47ce-a13f-14eaf9e79e5e",
+    "text": "Web/App Test Engineer",
+    "hostedUrl": "https://jobs.lever.co/tala/1e519fbd-ce6a-47ce-a13f-14eaf9e79e5e",
+    "applyUrl": "https://jobs.lever.co/tala/1e519fbd-ce6a-47ce-a13f-14eaf9e79e5e/apply",
+    "categories": {"location": "Nairobi", "commitment": "Full-time", "team": "Engineering"},
+    "workplaceType": "remote",
+    "createdAt": 1792575466000,
+    "description": "<div>Join our QA team.</div>",
+    "descriptionPlain": "Join our QA team.",
+    "lists": [{"text": "What you'll do", "content": "<li>Write automated tests</li><li>Triage bugs</li>"}],
+    "additional": "<div>We value curiosity.</div>",
+    "_company": "Tala"
+  },
+  {
+    "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "text": "Office Manager",
+    "hostedUrl": "https://jobs.lever.co/tala/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "categories": {"location": "Santa Monica"},
+    "workplaceType": "on-site",
+    "createdAt": 1792575466000,
+    "descriptionPlain": "Run the office.",
+    "_company": "Tala"
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "checked_at": "2026-12-24T10:22:24+00:00",
+  "employers": [
+    {
+      "name": "Safaricom",
+      "url": "https://www.safaricom.co.ke/careers",
+      "category": "telco",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "Airtel Kenya",
+      "url": "https://www.airtelkenya.com/careers",
+      "category": "telco",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Equity Bank",
+      "url": "https://equitygroupholdings.com/careers/",
+      "category": "bank",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "KCB Bank",
+      "url": "https://ke.kcbgroup.com/about-us/careers",
+      "category": "bank",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "Co-op Bank",
+      "url": "https://www.co-opbank.co.ke/careers/",
+      "category": "bank",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "NCBA",
+      "url": "https://ke.ncbagroup.com/careers/",
+      "category": "bank",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Absa Kenya",
+      "url": "https://www.absa.africa/careers/",
+      "category": "bank",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Stanbic Kenya",
+      "url": "https://www.standardbank.com/sbg/careers",
+      "category": "bank",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Cellulant",
+      "url": "https://www.cellulant.io/careers",
+      "category": "fintech",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "Flutterwave",
+      "url": "https://flutterwave.com/us/careers",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Paystack",
+      "url": "https://paystack.com/careers",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Andela",
+      "url": "https://andela.com/careers/",
+      "category": "tech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Interswitch",
+      "url": "https://www.interswitchgroup.com/ke/careers",
+      "category": "fintech",
+      "ok": false,
+      "status": "error: SSLError"
+    },
+    {
+      "name": "M-KOPA",
+      "url": "https://m-kopa.com/careers",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Tala",
+      "url": "https://tala.co/careers/",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Wave",
+      "url": "https://www.wave.com/en/careers/",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Pesapal",
+      "url": "https://www.pesapal.com/",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "iPay Africa",
+      "url": "https://ipayafrica.com/",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Kopo Kopo",
+      "url": "https://kopokopo.co.ke/careers/",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "Branch",
+      "url": "https://branch.co/careers",
+      "category": "fintech",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

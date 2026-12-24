@@ -1,0 +1,29 @@
+{
+  "offset": 0,
+  "limit": 20,
+  "totalCount": 2,
+  "jobs": [
+    {
+      "title": "Junior QA Engineer",
+      "excerpt": "Help us test our payments platform.",
+      "companyName": "PayCo",
+      "companySlug": "payco",
+      "employmentType": "Full Time",
+      "locationRestrictions": ["Kenya", "Nigeria"],
+      "description": "<p>Help us <strong>test</strong> our payments platform.</p><ul><li>Write test cases</li><li>Run regression suites</li></ul>",
+      "pubDate": 1796239823,
+      "expiryDate": 1798109880,
+      "applicationLink": "https://himalayas.app/companies/payco/jobs/junior-qa-engineer?utm_source=api",
+      "guid": "https://himalayas.app/companies/payco/jobs/junior-qa-engineer"
+    },
+    {
+      "title": "Manual Tester",
+      "companyName": "Globex",
+      "locationRestrictions": [],
+      "description": "Manual testing of web apps.",
+      "pubDate": 1796239900,
+      "applicationLink": "https://himalayas.app/companies/globex/jobs/manual-tester?utm_source=api",
+      "guid": "https://himalayas.app/companies/globex/jobs/manual-tester"
+    }
+  ]
+}

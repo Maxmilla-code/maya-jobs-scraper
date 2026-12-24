@@ -1,0 +1,107 @@
+# Which job sources to read and how. Read by scraper/scraper.py; the word lists that decide which
+# jobs are kept are in keywords.yaml. Only sources with an official public API belong here.
+#
+# Two kinds of source:
+#   search APIs (himalayas, remotejobs): ask a question, get a slice of the market back.
+#   company boards (greenhouse, lever):  one board per company, listing only that company's open jobs.
+#     Because a board lists everything that is open, a job that vanishes from it has closed.
+settings:
+  user_agent: "qa-job-scraper/1.0 (personal QA job search tool)"
+  min_interval_seconds: 1.0   # never less than 1 second between requests to the same host (the client enforces this floor)
+  timeout_seconds: 15
+  max_age_days: 7             # only jobs posted in the last N days are added, and the viewer hides older ones
+
+sources:
+  # Search APIs. Every query costs up to max_pages requests (one second apart), so keep
+  # max_pages small to hold a full run to about a minute and a half.
+  himalayas:
+    enabled: true
+    # Only jobs open to applicants living in Kenya (worldwide jobs included). Remove to search every country.
+    country: KE
+    queries:
+      - "QA"
+      - "quality assurance"
+      - "tester"
+      - "junior QA"
+      - "QA tester"
+      - "test analyst"
+      - "business analyst"
+      - "support analyst"
+      - "implementation analyst"
+      - "payments QA"
+    max_pages: 2
+
+  remotejobs:
+    enabled: true
+    categories: ["quality-assurance"]
+    queries:
+      - "QA"
+      - "junior QA"
+      - "QA tester"
+      - "test analyst"
+      - "business analyst"
+      - "support analyst"
+      - "implementation analyst"
+      - "payments QA"
+    max_pages: 1
+    page_size: 50
+
+  # Tokens verified with `python scraper/scraper.py --check-tokens` on 2026-12-24.
+  # Entries marked "404" have no public board under that token (the company uses another ATS).
+  greenhouse:
+    enabled: true
+    # Company boards list every role, and most engineering descriptions mention
+    # "testing" or "automation", so only the title is matched here.
+    match_fields: [title]
+    boards:
+      - {token: stripe, company: Stripe}
+      - {token: wise, company: Wise}
+      - {token: adyen, company: Adyen}
+      - {token: gitlab, company: GitLab}
+      - {token: moniepoint, company: Moniepoint}
+      - {token: payoneer, company: Payoneer}
+      - {token: gocardless, company: GoCardless}
+      - {token: monzo, company: Monzo}
+      - {token: n26, company: N26}
+      - {token: mercury, company: Mercury}
+      - {token: chime, company: Chime}
+      - {token: affirm, company: Affirm}
+      - {token: brex, company: Brex}
+      - {token: block, company: Block}
+      - {token: coinbase, company: Coinbase}
+      - {token: robinhood, company: Robinhood}
+      - {token: sofi, company: SoFi}
+      - {token: turing, company: Turing}
+      # Hire in Kenya or across Africa (checked 2026-12-24).
+      - {token: branch, company: Branch}
+      - {token: pawapay, company: pawaPay}
+      - {token: jumia, company: Jumia}
+      - {token: flutterwave, company: Flutterwave, enabled: false}    # 404
+      - {token: paystack, company: Paystack, enabled: false}          # 404
+      - {token: chippercash, company: Chipper Cash, enabled: false}   # 404
+      - {token: mkopa, company: M-KOPA, enabled: false}               # 404
+      - {token: interswitch, company: Interswitch, enabled: false}    # 404
+      - {token: cellulant, company: Cellulant, enabled: false}        # 404
+      - {token: checkoutcom, company: Checkout.com, enabled: false}   # 404
+      - {token: revolut, company: Revolut, enabled: false}            # 404
+      - {token: andela, company: Andela, enabled: false}              # 404
+      - {token: deel, company: Deel, enabled: false}                  # 404
+      - {token: zapier, company: Zapier, enabled: false}              # 404
+      # Africa-focused companies with no public Greenhouse or Lever board (404 on both, 2026-12-24):
+      # wave, kuda, zepz, worldremit, sendwave, onafriq, mfsafrica, chipper, jumo, kopokopo,
+      # lemfi, yellowcard, sunking, twiga, africastalking, sendy, marketforce, wasoko, pezesha,
+      # lipalater, paga, mono, okra, opay, palmpay, fairmoney, carbon, umba, nala, eversend.
+
+  lever:
+    enabled: true
+    match_fields: [title]
+    companies:
+      - {token: tala, company: Tala}
+      - {token: nium, company: Nium}
+      - {token: dlocal, company: dLocal}
+      - {token: crypto, company: Crypto.com}
+      - {token: binance, company: Binance}
+      - {token: copia, company: Copia Kenya}   # Kenyan e-commerce, checked 2026-12-24
+      # None of these well-known fintech companies answer on Lever (all 404):
+      # stripe, wise, flutterwave, paystack, chippercash, mkopa, interswitch,
+      # cellulant, checkout, adyen, revolut, andela, deel, gitlab, zapier.

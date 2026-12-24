@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "id": 8127182,
+      "title": "Software Quality Assurance Engineer",
+      "absolute_url": "https://stripe.com/jobs/search?gh_jid=8127182",
+      "location": {"name": "Nairobi, Kenya; Remote"},
+      "updated_at": "2026-12-01T10:00:00-05:00",
+      "first_published": "2026-09-01T12:36:00-04:00",
+      "company_name": "Stripe",
+      "content": "&lt;h2&gt;About the role&lt;/h2&gt;&lt;p&gt;You will own &lt;em&gt;end-to-end&lt;/em&gt; testing &amp;amp; release quality.&lt;/p&gt;",
+      "_company": "Stripe"
+    },
+    {
+      "id": 999,
+      "title": "Account Executive",
+      "absolute_url": "https://stripe.com/jobs/search?gh_jid=999",
+      "location": {"name": "Dublin"},
+      "updated_at": "2026-12-02T10:00:00Z",
+      "content": "&lt;p&gt;Sell things.&lt;/p&gt;",
+      "_company": "Stripe"
+    }
+  ],
+  "meta": {"total": 2}
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "key": "junior_worldwide",
+    "title": "Junior QA Analyst",
+    "location": "Worldwide",
+    "remote": true,
+    "description": "<p>Test our mobile wallet app on Android and iOS.</p><p>No prior experience required, we train you.</p>"
+  },
+  {
+    "key": "senior",
+    "title": "Senior QA Engineer",
+    "location": "Remote",
+    "remote": true,
+    "description": "<p>5+ years of experience in test automation with Playwright.</p>"
+  },
+  {
+    "key": "us_only",
+    "title": "QA Tester",
+    "location": "Remote",
+    "remote": true,
+    "description": "<p>This position is US only. You must be authorized to work in the United States.</p>"
+  },
+  {
+    "key": "nairobi_associate",
+    "title": "Associate QA Engineer",
+    "location": "Nairobi, Kenya",
+    "remote": false,
+    "description": "<p>Join the payments team in our Nairobi office.</p><p>0-1 years of experience in software testing.</p>"
+  },
+  {
+    "key": "emea_implementation",
+    "title": "Implementation Analyst",
+    "location": "Remote (EMEA)",
+    "remote": true,
+    "description": "<p>Onboard SaaS customers across Europe, the Middle East and Africa.</p>"
+  },
+  {
+    "key": "ba_three_years",
+    "title": "Business Analyst / QA Analyst",
+    "location": "Remote",
+    "remote": true,
+    "description": "<p>Requirements: 3+ years of experience as a business analyst in retail banking.</p>"
+  },
+  {
+    "key": "sf_onsite",
+    "title": "QA Analyst",
+    "location": "San Francisco, CA",
+    "remote": false,
+    "description": "<p>Work from our office five days a week.</p>"
+  },
+  {
+    "key": "sdet_plain",
+    "title": "SDET",
+    "location": "Remote",
+    "remote": true,
+    "description": "<p>Build and maintain our test framework.</p>"
+  },
+  {
+    "key": "sdet_junior",
+    "title": "SDET",
+    "location": "Remote",
+    "remote": true,
+    "description": "<p>An entry-level role, ideal for a recent graduate.</p>"
+  },
+  {
+    "key": "qa_engineer_unknown",
+    "title": "QA Engineer",
+    "location": "Remote",
+    "remote": true,
+    "description": "<p>Help us ship quality software.</p>"
+  }
+]

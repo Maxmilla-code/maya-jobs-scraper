@@ -1,0 +1,367 @@
+# How the scraper decides which jobs to keep and how well each one fits an
+# entry-level candidate based in Kenya. Every list is matched as whole words,
+# case-insensitive, with any whitespace between the words of a phrase.
+# See "Fit scoring" in the README for how the groups combine.
+
+# A job is kept only if its TITLE matches one of these.
+title_keywords:
+  # The target roles. Worth the most points.
+  strong:
+    - Junior QA Analyst
+    - Junior QA Engineer
+    - Junior QA Tester
+    - Junior Tester
+    - Junior Test Analyst
+    - Junior Software Tester
+    - Associate QA Engineer
+    - Associate QA Analyst
+    - Associate Quality Assurance
+    - QA Associate
+    - QA Analyst
+    - QA Tester
+    - Quality Assurance Analyst
+    - Quality Assurance Tester
+    - Manual Tester
+    - Manual QA
+    - Automation Tester
+    - Test Analyst
+    - Software Tester
+    - Software Test Engineer
+    - Payments QA
+    - Technical Support Analyst
+    - Application Support Analyst
+    - Implementation Analyst
+  # Related titles. Kept, but worth fewer points.
+  broad:
+    - QA
+    - quality assurance
+    - tester
+    - testing
+    - test engineer
+    - test automation
+    - quality analyst
+    - business analyst
+    - support analyst
+    - application support
+    - production support
+    - technical support engineer
+    - implementation specialist
+    - implementation consultant
+    - implementation engineer
+    - onboarding analyst
+    - reconciliation analyst
+    - payments analyst
+    - payment operations analyst
+
+# Titles that are usually mid-level. They only score well when a junior signal is present.
+junior_only_titles:
+  - SDET
+  - QA Engineer
+  - QA Automation Engineer
+  - Software Engineer in Test
+  - Quality Engineer
+  - Test Automation Engineer
+
+# Words that say a job is for someone with little or no experience.
+junior_signals:
+  title:
+    - junior
+    - jr
+    - associate
+    - entry level
+    - entry-level
+    - graduate
+    - grad
+    - trainee
+    - intern
+    - internship
+    - apprentice
+    - apprenticeship
+  # Stricter than the title list: "graduate" or "associate" alone appear in too many senior descriptions.
+  description:
+    - junior
+    - entry level
+    - entry-level
+    - graduate programme
+    - graduate program
+    - graduate role
+    - fresh graduate
+    - recent graduate
+    - new grad
+    - trainee
+    - internship
+    - early career
+    - early-career
+    - 0-1 years
+    - 0 to 1 year
+    - 0-1 year
+    - less than 1 year
+    - less than one year
+    - no experience required
+    - no prior experience
+    - no previous experience
+
+# A senior word in the title makes entry_level "no", which drops the job (score 0).
+senior_exclusions:
+  # Title only, case-insensitive.
+  words:
+    - senior
+    - sr
+    - lead
+    - principal
+    - staff
+    - manager
+    - head
+    - director
+    - architect
+    - vp
+    - chief
+    - expert
+  # Title only, matched exactly as written so "II" does not match "ii" inside other words.
+  case_sensitive:
+    - II
+    - III
+    - IV
+
+# "N+ years", "N-M years", "at least N years", "minimum of N years" of experience in the description.
+experience:
+  min_years_not_entry: 2   # a minimum of this many years or more means the job is not entry-level
+  ignore_above: 15         # larger numbers are usually company age, not required experience
+
+# A location naming one of these means the job is in Kenya: kenya_eligible "yes" and the Kenya bonus.
+kenya_places:
+  - Kenya
+  - Nairobi
+  - Mombasa
+  - Kisumu
+  - Nakuru
+  - Eldoret
+
+kenya_ok_signals:
+  # Matched in the location only, because these words appear in many descriptions for other reasons.
+  location:
+    - Africa
+    - East Africa
+    - Sub-Saharan Africa
+    - EMEA
+    - worldwide
+    - anywhere
+    - global
+    - any location
+    - international
+    - EAT
+    - East Africa Time
+    - UTC+3
+    - GMT+3
+  # Explicit phrases that are safe to match in the description.
+  description:
+    - work from anywhere
+    - anywhere in the world
+    - located anywhere
+    - remote worldwide
+    - worldwide remote
+    - fully remote worldwide
+    - open to candidates in Africa
+    - candidates across Africa
+    - based in Africa
+    - East Africa
+    - Sub-Saharan Africa
+
+# Phrases that say a Kenyan cannot apply. They are ignored if the posting also mentions Kenya,
+# Africa or EMEA ("US only" is blocking; "US, Canada or anywhere in Africa" is not).
+kenya_blocked_signals:
+  - US only
+  - U.S. only
+  - USA only
+  - United States only
+  - US-based
+  - US based only
+  - must be located in the US
+  - must be based in the US
+  - must reside in the US
+  - must live in the US
+  - authorized to work in the US
+  - authorized to work in the United States
+  - authorised to work in the US
+  - eligible to work in the US
+  - eligible to work in the United States
+  - US work authorization
+  - US citizens
+  - US citizenship
+  - green card
+  - within the United States
+  - EU only
+  - Europe only
+  - UK only
+  - right to work in the UK
+  - Canada only
+  - North America only
+  - Americas only
+  - LATAM only
+  - must reside in
+  - must be located in
+  - security clearance
+
+# A remote job whose location names a specific place that is not in this list (and not Kenya,
+# Africa or EMEA) is treated as not open to Kenya. Other African places give "unknown".
+african_locations:
+  - Algeria
+  - Angola
+  - Benin
+  - Botswana
+  - Burkina Faso
+  - Burundi
+  - Cabo Verde
+  - Cape Verde
+  - Cameroon
+  - Central African Republic
+  - Chad
+  - Comoros
+  - Congo
+  - DRC
+  - Djibouti
+  - Egypt
+  - Equatorial Guinea
+  - Eritrea
+  - Eswatini
+  - Ethiopia
+  - Gabon
+  - Gambia
+  - Ghana
+  - Guinea
+  - Guinea-Bissau
+  - Ivory Coast
+  - Côte d'Ivoire
+  - Lesotho
+  - Liberia
+  - Libya
+  - Madagascar
+  - Malawi
+  - Mali
+  - Mauritania
+  - Mauritius
+  - Morocco
+  - Mozambique
+  - Namibia
+  - Niger
+  - Nigeria
+  - Rwanda
+  - Senegal
+  - Seychelles
+  - Sierra Leone
+  - Somalia
+  - South Africa
+  - South Sudan
+  - Sudan
+  - Tanzania
+  - Togo
+  - Tunisia
+  - Uganda
+  - Zambia
+  - Zimbabwe
+  - Lagos
+  - Abuja
+  - Accra
+  - Kampala
+  - Kigali
+  - Dar es Salaam
+  - Addis Ababa
+  - Johannesburg
+  - Cape Town
+  - Durban
+  - Cairo
+  - Casablanca
+  - Tunis
+  - Dakar
+  - Abidjan
+  - Lusaka
+  - Harare
+  - Gaborone
+  - Windhoek
+  - Maputo
+  - Kinshasa
+
+# Named in the reason when a remote job is limited to them (any non-African place is excluded, these just read better).
+non_african_locations:
+  - United States
+  - USA
+  - US
+  - U.S.
+  - America
+  - North America
+  - Americas
+  - Canada
+  - Mexico
+  - Brazil
+  - Argentina
+  - Colombia
+  - Chile
+  - Peru
+  - LATAM
+  - Latin America
+  - South America
+  - United Kingdom
+  - UK
+  - England
+  - Ireland
+  - Europe
+  - EU
+  - European Union
+  - Germany
+  - France
+  - Spain
+  - Portugal
+  - Italy
+  - Netherlands
+  - Poland
+  - Romania
+  - Ukraine
+  - Sweden
+  - Switzerland
+  - India
+  - Pakistan
+  - Philippines
+  - Indonesia
+  - Vietnam
+  - Singapore
+  - Malaysia
+  - Japan
+  - China
+  - Australia
+  - New Zealand
+  - APAC
+  - Asia
+  - London
+  - Dublin
+  - Berlin
+  - Amsterdam
+  - Paris
+  - Toronto
+  - Vancouver
+  - New York
+  - San Francisco
+  - Seattle
+  - Chicago
+  - Austin
+  - Boston
+  - Bangalore
+  - Bengaluru
+  - Sydney
+  - Tokyo
+
+# A small score bonus (10 in the title, 5 in the description): the target roles are in payments and banking.
+fintech_terms:
+  - payments
+  - payment
+  - fintech
+  - banking
+  - bank
+  - M-Pesa
+  - mpesa
+  - mobile money
+  - remittance
+  - remittances
+  - wallet
+  - lending
+  - card issuing
+  - reconciliation

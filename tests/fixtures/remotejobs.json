@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "c744bb60-d0ba-4bda-841f-aec6547687ca",
+      "title": "QA Automation Engineer",
+      "url": "https://remotejobs.org/remote-jobs/qa-automation-engineer-acme",
+      "apply_url": "https://remotejobs.org/remote-jobs/qa-automation-engineer-acme",
+      "company": {"name": "Acme Corp", "logo_url": null, "website": "https://example.com"},
+      "category": {"name": "Quality Assurance", "slug": "quality-assurance"},
+      "location": "Remote (Worldwide)",
+      "location_normalization": {"work_arrangement": "remote", "scope": "worldwide"},
+      "description": "<p>Build Playwright suites.</p>\n<p>Apply directly on <a href=\"https://remotejobs.org\">RemoteJobs.org</a></p>",
+      "posted_at": "2026-12-21T01:10:40+00:00"
+    },
+    {
+      "id": "d1111111-2222-3333-4444-555555555555",
+      "title": "Payments Reconciliation Analyst",
+      "apply_url": "https://remotejobs.org/remote-jobs/recon-analyst-fintechco",
+      "company": {"name": "FintechCo"},
+      "location": "London, UK",
+      "location_normalization": {"work_arrangement": "hybrid"},
+      "description": "<p>Daily reconciliation of payment flows.</p>",
+      "posted_at": "2026-12-20T09:00:00Z"
+    }
+  ],
+  "pagination": {"total": 2, "limit": 50, "offset": 0, "has_more": false}
+}
