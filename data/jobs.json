@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T14:00:53+00:00",
-  "count": 518,
+  "updated_at": "2026-12-29T13:25:17+00:00",
+  "count": 519,
   "max_age_days": 7,
   "jobs": [
     {
@@ -12661,6 +12661,36 @@
         "title says Junior",
         "location: Worldwide",
         "fintech: bank"
+      ]
+    },
+    {
+      "id": "24bc5ba16dff4eae",
+      "company": "Brazino777",
+      "title": "Part Time QA Tester",
+      "description": "We are a growing IT company operating in the iGaming industry, developing and managing high-quality gaming platforms across multiple markets. Our focus is on delivering seamless user experiences, ensuring compliance, and constantly improving the performance and integrity of our products. We are currently looking for a fully remote part-time freelance QA Tester based in Morocco to cooperate with us on various tasks focused on localization of the product on a new market. As a QA Tester, your responsibilities may include (based on market and project needs): - Testing website accessibility and...",
+      "description_full": "We are a growing IT company operating in the iGaming industry, developing and managing high-quality gaming platforms across multiple markets. Our focus is on delivering seamless user experiences, ensuring compliance, and constantly improving the performance and integrity of our products.\n\nWe are currently looking for a fully remote part-time freelance QA Tester based in Morocco to cooperate with us on various tasks focused on localization of the product on a new market.\n\nAs a QA Tester, your responsibilities may include (based on market and project needs):\n\n- Testing website accessibility and usability across devices and browsers\n\n- Verifying payment systems, including deposits and payment method coverage\n\n- Testing withdrawal processes to ensure accuracy, speed, and user clarity\n\n- Conducting gameplay testing for both desktop and mobile (performance, compatibility, bugs)\n\n- Tracking and reporting email, SMS and push deliverability issues\n\n- Reporting bugs, inconsistencies, and UX concerns in a structured format\n\n- Creating and updating test cases and documentation when required\n\n- Creating accounts at competitors' websites and providing screenshots of other platforms features\n\nPlease note: This is a freelance position with no fixed number of tasks per month - assignments will vary depending on active projects and market coverage needs. However, we will agree on a minimum number of tasks monthly to maintain a steady collaboration.\n\nDesired skills and experience:\n\n- No prior QA experience required - this could be your first step into the industry!\n\n- Basic familiarity with websites, online platforms, or casino games is a plus\n\n- Ability to follow instructions and provide clear, detailed feedback\n\n- Strong attention to detail and a proactive attitude\n\n- Comfortable communicating in English (written reports and messages)\n\n- Reliable internet connection and ability to test across different devices (desktop, mobile)\n\nWhat we offer:\n\n- Flexible, remote freelance work within the dynamic online casino industry\n\n- Opportunities to develop your QA skills and gain real-world experience\n\n- USD$10 per completed test task of up to 30 minutes\n\nIf you're based in Morocco, eager to learn, and ready to dive into the world of online casino testing - we'd love to hear from you!\n\nApply directly on RemoteJobs.org: https://remotejobs.org/remote-jobs/part-time-qa-tester-brazino777",
+      "location": "Morocco (restricted)",
+      "remote": true,
+      "apply_url": "https://remotejobs.org/remote-jobs/part-time-qa-tester-brazino777",
+      "source": "remotejobs",
+      "source_job_id": "916961f3-fba9-4210-b67c-435d962d6a8c",
+      "posted_at": "2026-12-25T19:52:51+00:00",
+      "first_seen_at": "2026-12-29T13:25:17+00:00",
+      "status": "new",
+      "seniority": [],
+      "location_restrictions": [],
+      "expires_at": null,
+      "board": null,
+      "last_seen_at": "2026-12-29T13:25:17+00:00",
+      "closed_at": null,
+      "entry_level": "unknown",
+      "kenya_eligible": "unknown",
+      "kenya_based": false,
+      "fit_score": 55,
+      "fit_reasons": [
+        "title: QA Tester",
+        "location: Morocco (restricted)",
+        "fintech: payment"
       ]
     }
   ]
