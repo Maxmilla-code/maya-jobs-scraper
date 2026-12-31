@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T12:40:38+00:00",
+  "updated_at": "2026-12-31T12:57:18+00:00",
   "count": 519,
   "max_age_days": 7,
   "jobs": [
@@ -12661,7 +12661,10 @@
         "title says Junior",
         "location: Worldwide",
         "fintech: bank"
-      ]
+      ],
+      "last_seen_at": "2026-12-31T12:57:18+00:00",
+      "expires_at": "2027-01-28T06:29:00+00:00",
+      "closed_at": null
     },
     {
       "id": "24bc5ba16dff4eae",
@@ -12681,7 +12684,7 @@
       "location_restrictions": [],
       "expires_at": null,
       "board": null,
-      "last_seen_at": "2026-12-30T12:40:38+00:00",
+      "last_seen_at": "2026-12-31T12:57:18+00:00",
       "closed_at": null,
       "entry_level": "unknown",
       "kenya_eligible": "unknown",
