@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T12:57:18+00:00",
-  "count": 519,
+  "updated_at": "2027-01-01T13:29:39+00:00",
+  "count": 520,
   "max_age_days": 7,
   "jobs": [
     {
@@ -12662,7 +12662,7 @@
         "location: Worldwide",
         "fintech: bank"
       ],
-      "last_seen_at": "2026-12-31T12:57:18+00:00",
+      "last_seen_at": "2027-01-01T13:29:39+00:00",
       "expires_at": "2027-01-28T06:29:00+00:00",
       "closed_at": null
     },
@@ -12684,7 +12684,7 @@
       "location_restrictions": [],
       "expires_at": null,
       "board": null,
-      "last_seen_at": "2026-12-31T12:57:18+00:00",
+      "last_seen_at": "2027-01-01T13:29:39+00:00",
       "closed_at": null,
       "entry_level": "unknown",
       "kenya_eligible": "unknown",
@@ -12694,6 +12694,37 @@
         "title: QA Tester",
         "location: Morocco (restricted)",
         "fintech: payment"
+      ]
+    },
+    {
+      "id": "135018331babafa9",
+      "company": "Vivistock",
+      "title": "Website Tester (Freelance)",
+      "description": "We are looking for one person who tests our stock media shop and tells us clearly what is broken, confusing or badly designed. You choose one focus: usability, design or security. You use the shop like a customer: search, sign up, look at sets and templates. Then you send us a clear list: what you saw, where, why it matters and how you would fix it. For security we only want weak spots described. No exploits and no load tests. Pay: EUR 20 per hour, about 10 hours, EUR 200 in total. It is a freelance contract, fully remote, and you choose your own hours. If we work well together, more paid...",
+      "description_full": "We are looking for one person who tests our stock media shop and tells us clearly what is broken, confusing or badly designed.\n\nYou choose one focus: usability, design or security. You use the shop like a customer: search, sign up, look at sets and templates. Then you send us a clear list: what you saw, where, why it matters and how you would fix it. For security we only want weak spots described. No exploits and no load tests.\n\nPay: EUR 20 per hour, about 10 hours, EUR 200 in total. It is a freelance contract, fully remote, and you choose your own hours. If we work well together, more paid work can follow.\n\nYou bring fluent written English and one or two work samples, for example a bug report or a design review. All genders and all backgrounds are welcome.\n\nPlease apply on our own page by 31 January 2027. We answer every application.\n\nOriginally posted on Himalayas",
+      "location": "Worldwide",
+      "remote": true,
+      "apply_url": "https://himalayas.app/companies/vivistock/jobs/website-tester-freelance?utm_source=api",
+      "source": "himalayas",
+      "source_job_id": "https://himalayas.app/companies/vivistock/jobs/website-tester-freelance",
+      "posted_at": "2027-01-01T08:39:21+00:00",
+      "first_seen_at": "2027-01-01T13:29:39+00:00",
+      "status": "new",
+      "seniority": [
+        "Mid-level"
+      ],
+      "location_restrictions": [],
+      "expires_at": "2027-01-31T08:39:21+00:00",
+      "board": null,
+      "last_seen_at": "2027-01-01T13:29:39+00:00",
+      "closed_at": null,
+      "entry_level": "unknown",
+      "kenya_eligible": "yes",
+      "kenya_based": false,
+      "fit_score": 50,
+      "fit_reasons": [
+        "title: Tester",
+        "location: Worldwide"
       ]
     }
   ]
