@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T13:29:39+00:00",
+  "updated_at": "2027-01-02T12:01:13+00:00",
   "count": 520,
   "max_age_days": 7,
   "jobs": [
@@ -12662,7 +12662,7 @@
         "location: Worldwide",
         "fintech: bank"
       ],
-      "last_seen_at": "2027-01-01T13:29:39+00:00",
+      "last_seen_at": "2027-01-02T12:01:13+00:00",
       "expires_at": "2027-01-28T06:29:00+00:00",
       "closed_at": null
     },
@@ -12716,7 +12716,7 @@
       "location_restrictions": [],
       "expires_at": "2027-01-31T08:39:21+00:00",
       "board": null,
-      "last_seen_at": "2027-01-01T13:29:39+00:00",
+      "last_seen_at": "2027-01-02T12:01:13+00:00",
       "closed_at": null,
       "entry_level": "unknown",
       "kenya_eligible": "yes",
